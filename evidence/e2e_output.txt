@@ -1,0 +1,151 @@
+=== 1. HEALTH CHECK (Managed Identity + Tier + Partition Key) ===
+{
+    "status": "ok",
+    "auth_mode": "ManagedIdentity (DefaultAzureCredential)",
+    "storage_tier": "Hot",
+    "cosmos_partition_key": "/category"
+}
+
+=== 2. END-TO-END INGESTION + AZURE AI FOUNDRY SUMMARIZATION & EXTRACTION ===
+{
+    "id": "da4d15b8-e24b-4448-bc03-fc5fb97d12e0",
+    "category": "architecture",
+    "title": "Distributed Consensus in Cloud Storage",
+    "author": "Carlota Navarro",
+    "word_count": 72,
+    "blob_path": "documents/architecture/da4d15b8-e24b-4448-bc03-fc5fb97d12e0.txt",
+    "storage_tier": "Hot",
+    "ai_status": "succeeded",
+    "ai_attempts": 1,
+    "summary": "Modern cloud storage systems rely on consensus protocols like Raft and Paxos to replicate state across availability zones. By separating compute from durable blob storage and partitioning metadata by tenant or category, distributed pipelines sustain high write throughput while isolating noisy neighbors.",
+    "key_phrases": [
+        "downstream AI enrichment services",
+        "strict token rate limits",
+        "Modern cloud storage systems",
+        "durable blob storage",
+        "high write throughput",
+        "high latency",
+        "consensus protocols",
+        "availability zones"
+    ],
+    "latencies_ms": {
+        "blob_storage": 722.91,
+        "ai_foundry": 6399.13,
+        "cosmos_db": 175.16
+    },
+    "created_at": "2026-12-16T16:01:45.503024+00:00"
+}
+
+=== 3. RATE LIMIT RESILIENCE (HTTP 429 + Retry-After Backoff) ===
+{
+    "id": "c2ed16dc-8767-48c7-954b-a55a2d8f90cf",
+    "category": "architecture",
+    "title": "Handling HTTP 429 Throttling in AI Pipelines",
+    "author": "Carlota Navarro",
+    "word_count": 34,
+    "blob_path": "documents/architecture/c2ed16dc-8767-48c7-954b-a55a2d8f90cf.txt",
+    "storage_tier": "Hot",
+    "ai_status": "succeeded",
+    "ai_attempts": 2,
+    "summary": "Managed AI endpoints enforce strict requests-per-minute and tokens-per-minute quotas. When a service returns HTTP 429, clients must honor the Retry-After header and apply jittered exponential backoff rather than retrying immediately in a tight loop.",
+    "key_phrases": [
+        "Managed AI endpoints",
+        "strict requests",
+        "exponential backoff",
+        "tight loop",
+        "minute quotas",
+        "tokens",
+        "service",
+        "HTTP"
+    ],
+    "latencies_ms": {
+        "blob_storage": 11.86,
+        "ai_foundry": 7218.28,
+        "cosmos_db": 10.9
+    },
+    "created_at": "2026-12-16T16:01:52.986533+00:00"
+}
+
+=== 4. FAILURE RESILIENCE (Graceful Fallback When AI Fails) ===
+{
+    "id": "edc7bf04-deb1-44b0-9718-6bc5a93ceab4",
+    "category": "architecture",
+    "title": "Durable Storage First Pattern",
+    "author": "Carlota Navarro",
+    "word_count": 21,
+    "blob_path": "documents/architecture/edc7bf04-deb1-44b0-9718-6bc5a93ceab4.txt",
+    "storage_tier": "Hot",
+    "ai_status": "degraded_fallback",
+    "ai_attempts": 3,
+    "summary": "[Fallback excerpt] Persisting raw payloads to Azure Blob Storage before invoking external AI enrichment guarantees zero data loss even during regional AI outages",
+    "key_phrases": [],
+    "latencies_ms": {
+        "blob_storage": 12.41,
+        "ai_foundry": 1501.01,
+        "cosmos_db": 225.29
+    },
+    "created_at": "2026-12-16T16:02:00.587427+00:00"
+}
+
+=== 5. QUERY ENDPOINT (Single-Partition Cosmos DB Query on /category) ===
+{
+    "partition_key": "architecture",
+    "count": 3,
+    "cosmos_query_latency_ms": 51.23,
+    "records": [
+        {
+            "id": "edc7bf04-deb1-44b0-9718-6bc5a93ceab4",
+            "category": "architecture",
+            "title": "Durable Storage First Pattern",
+            "author": "Carlota Navarro",
+            "word_count": 21,
+            "ai_status": "degraded_fallback",
+            "summary": "[Fallback excerpt] Persisting raw payloads to Azure Blob Storage before invoking external AI enrichment guarantees zero data loss even during regional AI outages",
+            "key_phrases": [],
+            "blob_path": "documents/architecture/edc7bf04-deb1-44b0-9718-6bc5a93ceab4.txt",
+            "created_at": "2026-12-16T16:02:00.587427+00:00"
+        },
+        {
+            "id": "c2ed16dc-8767-48c7-954b-a55a2d8f90cf",
+            "category": "architecture",
+            "title": "Handling HTTP 429 Throttling in AI Pipelines",
+            "author": "Carlota Navarro",
+            "word_count": 34,
+            "ai_status": "succeeded",
+            "summary": "Managed AI endpoints enforce strict requests-per-minute and tokens-per-minute quotas. When a service returns HTTP 429, clients must honor the Retry-After header and apply jittered exponential backoff rather than retrying immediately in a tight loop.",
+            "key_phrases": [
+                "Managed AI endpoints",
+                "strict requests",
+                "exponential backoff",
+                "tight loop",
+                "minute quotas",
+                "tokens",
+                "service",
+                "HTTP"
+            ],
+            "blob_path": "documents/architecture/c2ed16dc-8767-48c7-954b-a55a2d8f90cf.txt",
+            "created_at": "2026-12-16T16:01:52.986533+00:00"
+        },
+        {
+            "id": "da4d15b8-e24b-4448-bc03-fc5fb97d12e0",
+            "category": "architecture",
+            "title": "Distributed Consensus in Cloud Storage",
+            "author": "Carlota Navarro",
+            "word_count": 72,
+            "ai_status": "succeeded",
+            "summary": "Modern cloud storage systems rely on consensus protocols like Raft and Paxos to replicate state across availability zones. By separating compute from durable blob storage and partitioning metadata by tenant or category, distributed pipelines sustain high write throughput while isolating noisy neighbors.",
+            "key_phrases": [
+                "downstream AI enrichment services",
+                "strict token rate limits",
+                "Modern cloud storage systems",
+                "durable blob storage",
+                "high write throughput",
+                "high latency",
+                "consensus protocols",
+                "availability zones"
+            ],
+            "blob_path": "documents/architecture/da4d15b8-e24b-4448-bc03-fc5fb97d12e0.txt",
+            "created_at": "2026-12-16T16:01:45.503024+00:00"
+        }
+    ]
+}
